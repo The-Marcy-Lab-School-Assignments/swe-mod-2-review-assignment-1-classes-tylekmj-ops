@@ -15,12 +15,12 @@ For example, a `Song` and a `MediaItem` have an inheritance relationship because
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. Composition - All cars have engines
+2. Inheritance - A dog is a type of animal
+3. Composition - Classrooms have students
+4. Inheritance - A rectangle is a shape
+5. Composition - All computers have a CPU
+6. Inheritance - A manager is just an employee with a higher status
 
 ---
 
@@ -32,7 +32,46 @@ In your own words, explain what polymorphism means and why it is useful. Use the
 
 ### Response 2
 
-Your response...
+Polymorphism is when multiple objects have the same functionality even if they're implemented differently. It's useful because it can stop a programmer from writing out the same code. 
+
+For example.
+
+```js
+class MediaItem {
+  constructor(title, duration) {
+    (this.title = title), (this.duration = duration);
+  }
+
+  play() {
+    return `Playing: ${this.title}`;
+  }
+
+  getFormattedDuration() {
+    let minute = Math.floor(this.duration / 60);
+    let second = this.duration - minute * 60;
+    second = second < 10 ? `0${second}` : second;
+
+    return `${minute}:${second}`;
+  }
+}
+
+class Song extends MediaItem {
+    constructor(title, duration, artist) {
+        super(title, duration)
+        this.artist = artist
+    }
+
+    play() {
+        return `Playing: ${this.title} by ${this.artist}`
+    }
+}
+
+const mySong = new Song("Bohemian Rhapsody", 354, "Queen")
+console.log(mySong.getFormattedDuration())
+```
+
+The song class is able to use the method getFormattedDuration() from MediaItem. This is an example of polymorphism because 2 different objects(MediaItem and Song) are able to have the same functionality and this saves programmers from having to write things like getFormattedDuration() multiple times across all classes.
+
 
 ---
 
@@ -46,6 +85,6 @@ b) Give an example of when you would want to use a static property or method ins
 
 ### Response 3
 
-a) Your response...
+a) The difference between an instance property and a static property is that when it comes to a static property, it'll be the same value throughout all object instances. Instance properties have different values depending on what's being done inside the instance. 
 
-b) Your response...
+b) Normally a programmer would want to use a static property over an instance property when you want a universal property or method. For example, say you created school class, each subject has its own property. You'd want a static method to show exactly how many classes a school has since the number of classes isn't something that varies from instance to instance
